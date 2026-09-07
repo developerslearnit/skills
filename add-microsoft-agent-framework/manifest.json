@@ -1,0 +1,23 @@
+{
+    "name": "add-microsoft-agent-framework",
+    "version": "1.0.0",
+    "description": "Adds a dedicated Microsoft Agent Framework (MAF) and Azure OpenAI agent project to an existing ASP.NET Core solution, featuring simulation mode, IChatClient integration, specialized autonomous agents, tools/function calling, coordinator orchestration, memory, telemetry, evaluation services, and dependency injection.",
+    "author": "Adesina Mark Omoniyi",
+    "entryPoint": "SKILL.md",
+    "tags": [
+        "dotnet",
+        "aspnetcore",
+        "microsoft-agent-framework",
+        "maf",
+        "azure-openai",
+        "chat-client",
+        "ai-agents",
+        "multi-agent",
+        "function-calling",
+        "simulation-mode",
+        "telemetry",
+        "memory",
+        "evaluations",
+        "clean-architecture"
+    ]
+}

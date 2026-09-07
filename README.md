@@ -14,6 +14,7 @@ Author: **Adesina Mark Omoniyi**
 | :--- | :--- | :--- | :--- |
 | [**`aspnet-core-scaffolding`**](./aspnet-core-scaffolding/) | `1.0.0` | Enterprise ASP.NET Core standards: Clean Architecture, CQRS, Dapper, Dispatcher, FluentValidation, and Result Pattern. | `dotnet`, `aspnetcore`, `clean-architecture`, `cqrs`, `dapper` |
 | [**`scaffold-aspnet-microservices`**](./scaffold-aspnet-microservices/) | `1.0.0` | Microservices architecture: Clean Architecture per service, SharedKernel with IDispatcher & CQRS, YARP Gateway, and Docker. | `dotnet`, `microservices`, `yarp`, `docker`, `sharedkernel`, `cqrs` |
+| [**`add-microsoft-agent-framework`**](./add-microsoft-agent-framework/) | `1.0.0` | Microsoft Agent Framework (MAF) & Azure OpenAI: Simulation mode, specialized autonomous agents, tools, coordinator, and telemetry. | `dotnet`, `maf`, `azure-openai`, `chat-client`, `ai-agents`, `multi-agent` |
 | [**`add-feature`**](./add-feature/) | `1.0.0` | Interactive vertical slice feature scaffolding with database table, schema, and domain requirement discovery. | `dotnet`, `aspnetcore`, `clean-architecture`, `cqrs`, `feature-scaffolding` |
 | [**`architect`**](./architect/) | `1.0.0` | Senior engineering architectural thinking partner: domain vocabulary alignment, trade-offs, and implementation blueprints. | `software-architecture`, `system-design`, `senior-engineer`, `planning` |
 | [**`explain-this`**](./explain-this/) | `1.0.0` | Structured deep-dive code analysis, execution flow breakdowns, architectural reviews, and edge-case dissection. | `code-explanation`, `code-analysis`, `dotnet`, `csharp` |
@@ -29,6 +30,7 @@ The fastest way to install these skills is via the official **[Skills CLI](https
 npx skills add developerslearnit/skills
 
 # 🎯 Install a specific skill
+npx skills add developerslearnit/skills --skill add-microsoft-agent-framework
 npx skills add developerslearnit/skills --skill scaffold-aspnet-microservices
 npx skills add developerslearnit/skills --skill aspnet-core-scaffolding
 npx skills add developerslearnit/skills --skill add-feature
@@ -209,6 +211,10 @@ Once installed, AI assistants will adhere to these skill guidelines. You can tri
 
 ### Example Prompts:
 
+- **For Microsoft Agent Framework (MAF) & Azure OpenAI Scaffolding**:
+  > *"Add a Microsoft Agent Framework project named SupportlyAI.AI with specialized Triage, Knowledge, and Billing agents, tools, and simulation mode using add-microsoft-agent-framework."*
+  > *"Use add-microsoft-agent-framework to create the Ecommerce.AI project with 16 specialized agents, domain tools, coordinator, and evaluation service."*
+
 - **For ASP.NET Core Microservices Scaffolding**:
   > *"Scaffold a new ASP.NET Core microservices solution called SupportlyAI with Tickets, Customers, and Knowledge services, YARP API Gateway, SharedKernel, and Docker Compose."*
   > *"Add a new microservice called IdentityService following the scaffold-aspnet-microservices guidelines."*
@@ -235,6 +241,10 @@ Once installed, AI assistants will adhere to these skill guidelines. You can tri
 
 ```text
 skills/
+├── add-microsoft-agent-framework/
+│   ├── SKILL.md                 # Microsoft Agent Framework, Azure OpenAI, Simulation Mode, Agents
+│   ├── manifest.json            # Skill metadata and tags
+│   └── references/              # DI template, Agent architecture, Tools, Coordinator, NuGet setup
 ├── scaffold-aspnet-microservices/
 │   ├── SKILL.md                 # Microservices standards: Clean Arch, SharedKernel, YARP, Docker
 │   ├── manifest.json            # Skill metadata and tags

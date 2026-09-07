@@ -82,34 +82,36 @@ flowchart TD
 
 ---
 
-## ⚡ Phase 3 — Incremental Feature Delivery
+## ⚡ Phase 3 — Incremental Feature & AI Subsystem Delivery
 
-### 🎯 Skill: [`add-feature`](./add-feature/SKILL.md)
+### 🎯 Skills:
+- **Vertical Slice Feature Delivery**: [`add-feature`](./add-feature/SKILL.md)
+- **Microsoft Agent Framework (MAF) Subsystem**: [`add-microsoft-agent-framework`](./add-microsoft-agent-framework/SKILL.md)
 
 ### When to Use:
-- When adding a new use case, command, query, database table, or aggregate module to an existing solution.
-- When extending an existing feature slice with additional operations.
+- When adding a new use case, command, query, database table, or aggregate module to an existing solution ([`add-feature`](./add-feature/SKILL.md)).
+- When adding an autonomous AI agent project (`{SolutionName}.AI`) with Azure OpenAI, `IChatClient`, specialized agents, tool function calling, coordinator orchestration, simulation mode, and telemetry ([`add-microsoft-agent-framework`](./add-microsoft-agent-framework/SKILL.md)).
 
 ### What the Agent Does:
-1. **Interactive Requirement Discovery**: Actively queries the user for missing details:
-   - Target database table name & schema (e.g., `dbo.Bookings`).
-   - Primary key strategy (`Guid`, `int`, etc.) and column definitions.
-   - CQRS classification (Command vs. Query vs. Full Aggregate slice).
-   - Domain invariants, validation constraints, and error codes (`*Errors.cs`).
-   - Minimal API route path and HTTP method.
-2. **Generates Complete Vertical Slice**:
+1. **Vertical Slice Delivery (`add-feature`)**:
    - **Domain**: Entity with invariant factory method, static domain errors, and repository interfaces.
    - **Application**: Feature folder (`Features/{Module}/{Commands|Queries}/{UseCase}`), Command/Query record, FluentValidation validator, and handler.
    - **Infrastructure**: EF Core `IEntityTypeConfiguration<T>` mapping, EF write repository, and Dapper read repository with parameterized SQL.
    - **API**: Minimal API endpoint with `TypedResults` and Result-to-ProblemDetails error mapping.
-   - **Tests**: Unit tests for domain logic and application handlers.
+2. **AI Agent Project Delivery (`add-microsoft-agent-framework`)**:
+   - **AI Project Layout**: Creates `{SolutionName}.AI` with `Agents/`, `Coordinator/`, `Evaluations/`, `Memory/`, `Telemetry/`, `Tools/`, and `Common/`.
+   - **Simulation Mode**: Fallback execution path for offline unit testing without Azure OpenAI costs.
+   - **Specialized Agents**: Structured autonomous agents (`ShoppingAssistantAgent`, `PricingOptimizationAgent`, `MarketingAgent`, etc.) combining instructions, tools, and telemetry.
+   - **Tools & Function Calling**: Strongly-typed C# domain functions exposed via `AIFunctionFactory`.
+   - **Coordinator & Evaluator**: Supervisor routing and programmatic response evaluation.
+   - **DI Registration**: Complete service collection extension wiring clients, tools, agents, and coordinators.
 
 ### Example Prompts:
 ```text
 "Add a feature to handle customer vehicle bookings. Ask me for the database table name, schema, and validation rules."
 ```
 ```text
-"Add a CancelBooking command and endpoint to the existing Bookings feature slice."
+"Use add-microsoft-agent-framework to add an AI agent project named SupportlyAI.AI with specialized Triage, Knowledge, and Billing agents, domain tools, and simulation mode."
 ```
 
 ---
@@ -149,5 +151,6 @@ Delivers a structured, 7-layer deep-dive analysis:
 | **1. Design** | Align on vocabulary & resolve trade-offs | [`architect`](./architect/SKILL.md) | Architecture Blueprint & Decision Log |
 | **2. Scaffold (Single Service)** | Build Clean Architecture foundation | [`aspnet-core-scaffolding`](./aspnet-core-scaffolding/SKILL.md) | Solution, Projects, Directory.Packages.props, Dispatcher, DbContext |
 | **2. Scaffold (Microservices)** | Build Distributed Microservices system | [`scaffold-aspnet-microservices`](./scaffold-aspnet-microservices/SKILL.md) | SharedKernel, YARP ApiGateway, Microservices, Docker Compose |
-| **3. Build** | Add vertical slice features incrementally | [`add-feature`](./add-feature/SKILL.md) | Entity, Command/Query, Validator, EF & Dapper Repos, Minimal API |
+| **3. Build (Features)** | Add vertical slice features incrementally | [`add-feature`](./add-feature/SKILL.md) | Entity, Command/Query, Validator, EF & Dapper Repos, Minimal API |
+| **3. Build (AI Subsystem)** | Add Microsoft Agent Framework (MAF) | [`add-microsoft-agent-framework`](./add-microsoft-agent-framework/SKILL.md) | `{Name}.AI`, IChatClient, Autonomous Agents, Tools, Coordinator, Simulation |
 | **4. Review** | Understand, debug, and optimize code | [`explain-this`](./explain-this/SKILL.md) | 7-Section Technical Analysis Breakdown |
