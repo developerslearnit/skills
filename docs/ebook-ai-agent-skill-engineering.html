@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The AI Agent Skill Engineering Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "The AI Agent Skill Engineering Handbook • Adesina Mark Omoniyi";
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #94a3b8;
+      }
+    }
+
+    @page:first {
+      margin: 0;
+      @bottom-right { content: normal; }
+      @bottom-left { content: normal; }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.65;
+      color: #1e293b;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      height: 245mm;
+      max-height: 245mm;
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 40%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 35mm 24mm 24mm 24mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .cover-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #f8fafc;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-title span {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: 14pt;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #94a3b8;
+      max-width: 540px;
+      margin: 0 0 40px 0;
+    }
+
+    .cover-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .cover-author-title {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .cover-author-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .cover-meta {
+      text-align: right;
+      font-size: 9pt;
+      color: #94a3b8;
+    }
+
+    /* Content Styling */
+    .content-wrapper {
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h1.chapter-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0;
+      margin-bottom: 14px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0284c7;
+      page-break-before: always;
+      break-before: page;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    hr.section-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    h1.book-main-title {
+      display: none;
+    }
+
+    h2.section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      break-after: avoid;
+    }
+
+    h3.subsection-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      break-after: avoid;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    /* Code Blocks */
+    .code-container {
+      background-color: #0f172a;
+      border-radius: 8px;
+      margin: 14px 0 18px 0;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+
+    .code-header {
+      background-color: #1e293b;
+      padding: 4px 12px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      border-bottom: 1px solid #334155;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: 'Fira Code', Consolas, Monaco, monospace;
+      font-size: 8.5pt;
+      line-height: 1.5;
+    }
+
+    pre code {
+      color: #e2e8f0;
+    }
+
+    p code, li code, td code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      font-size: 8.5pt;
+      font-weight: 500;
+    }
+
+    /* Tables */
+    .table-container {
+      margin: 16px 0;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+
+    /* Alerts / Callouts */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid;
+      break-inside: avoid;
+    }
+
+    .alert-note {
+      background-color: #f0f9ff;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+
+    .alert-important {
+      background-color: #f5f3ff;
+      border-color: #7c3aed;
+      color: #5b21b6;
+    }
+
+    .alert-tip {
+      background-color: #f0fdf4;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    .alert-warning {
+      background-color: #fffbeb;
+      border-color: #d97706;
+      color: #b45309;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .alert-body {
+      font-size: 9pt;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    hr.section-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    blockquote {
+      margin: 12px 0;
+      padding: 8px 16px;
+      border-left: 3px solid #cbd5e1;
+      color: #64748b;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Page -->
+  <div class="cover-page">
+    <div>
+      <div class="cover-badge">⚡ The Ultimate Engineering Guide</div>
+      <h1 class="cover-title">The AI Agent<br /><span>Skill Engineering</span><br />Handbook</h1>
+      <p class="cover-subtitle">Building Production-Grade Agent Skills from Scratch for Google Antigravity, Claude Code, Cursor, Copilot & Modern AI Assistants.</p>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <div class="cover-author-title">Author</div>
+        <div class="cover-author-name">Adesina Mark Omoniyi</div>
+      </div>
+      <div class="cover-meta">
+        <div>First Edition (2026)</div>
+        <div>Standardized AI Agent Architecture</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content-wrapper">
+    <h1 class="book-main-title">The AI Agent Skill Engineering Handbook</h1>
+<h2 class="section-title">Building Production-Grade Agent Skills from Scratch</h2>
+
+<p><strong>Author:</strong> Adesina Mark Omoniyi  
+<strong>Edition:</strong> First Edition (2026)  
+<strong>Target Assistants:</strong> Google Antigravity, Claude Code, Cursor AI, GitHub Copilot, Windsurf Cascade, Cline / Roo Code</p>
+
+<hr class="section-divider" />
+
+<h2 class="section-title">📖 Executive Summary & Table of Contents</h2>
+
+<p>Welcome to <strong>The AI Agent Skill Engineering Handbook</strong>.</p>
+
+<p>As artificial intelligence shifts from simple single-turn conversational chatbots to <strong>autonomous, multi-step agentic coding partners</strong>, prompt engineering is no longer sufficient. Developers and software architects require a structured, modular, and deterministic way to impart domain expertise, organizational architectural patterns, and execution workflows to AI agents.</p>
+
+<p>This handbook teaches you how to engineer, test, package, and distribute <strong>AI Agent Skills</strong> from scratch.</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">TABLE OF CONTENTS
+├── Chapter 1: The AI Agent Skill Paradigm
+│   ├── 1.1 The Shift from Prompts to Skills
+│   ├── 1.2 Skills vs. Rules vs. Prompts vs. MCP Tools
+│   ├── 1.3 How Agent Runtimes Discover and Execute Skills
+│   └── 1.4 The Cognitive Lifecycle of an Active Skill
+├── Chapter 2: Anatomy of a Production-Grade Skill
+│   ├── 2.1 The Standardized Directory Layout
+│   ├── 2.2 YAML Frontmatter Engineering
+│   ├── 2.3 Semantic Triggering via the Description Field
+│   ├── 2.4 Defining Non-Negotiable Guardrails
+│   └── 2.5 Scaffolding Execution Workflows
+├── Chapter 3: Progressive Disclosure &amp; Reference Architecture
+│   ├── 3.1 The Failure Mode of Monolithic Prompts
+│   ├── 3.2 Designing Modular Reference Documents (references/*.md)
+│   ├── 3.3 Dynamic Deep-Diving: Layered Knowledge Injection
+│   └── 3.4 Organizing Large Architectural Paradigms
+├── Chapter 4: Core Skill Behavioral Archetypes
+│   ├── 4.1 Archetype 1: Enterprise System Scaffolder
+│   ├── 4.2 Archetype 2: Interactive Feature Builder &amp; Clarifier
+│   ├── 4.3 Archetype 3: Multi-Agent Subsystem Integrator
+│   ├── 4.4 Archetype 4: Senior Architectural Partner
+│   └── 4.5 Archetype 5: Multi-Layer Code Dissector &amp; Reviewer
+├── Chapter 5: Step-by-Step Tutorial: Building a Skill from Scratch
+│   ├── 5.1 Step 1: Pinpointing Domain &amp; Cognitive Friction
+│   ├── 5.2 Step 2: Defining Invariants &amp; Ubiquitous Vocabulary
+│   ├── 5.3 Step 3: Establishing Strict Guardrails &amp; Non-Negotiables
+│   ├── 5.4 Step 4: Structuring the Agent Workflow
+│   ├── 5.5 Step 5: Authoring Modular References
+│   └── 5.6 Step 6: Manifest &amp; Discovery Configuration
+├── Chapter 6: Cross-Platform Compatibility &amp; Distribution
+│   ├── 6.1 Distribution via Skills CLI (npx skills add)
+│   ├── 6.2 Google Antigravity &amp; Gemini Code Assist
+│   ├── 6.3 Claude Code &amp; Claude Desktop (CLAUDE.md)
+│   ├── 6.4 Cursor AI (.cursor/rules)
+│   └── 6.5 Windsurf, GitHub Copilot, and Cline
+├── Chapter 7: Real-World Case Studies
+│   ├── 7.1 Case Study 1: Clean Architecture CQRS &amp; In-Process Dispatcher
+│   ├── 7.2 Case Study 2: Microsoft Agent Framework (MAF) Subsystem
+│   └── 7.3 Case Study 3: React Native Expo + Shopify Restyle Multi-Theme
+└── Chapter 8: The Skill Quality Checklist &amp; Anti-Patterns
+    ├── 8.1 The 10-Point Pre-Flight Verification Checklist
+    └── 8.2 Fatal Skill Anti-Patterns to Avoid
+</code></pre></div>
+
+<h1 class="chapter-title">Chapter 1: The AI Agent Skill Paradigm</h1>
+
+<h2 class="section-title">1.1 The Shift from Prompts to Skills</h2>
+
+<p>In the early days of generative AI, software developers interacted with large language models through monolithic "system prompts" or repetitive prompt chains pasted into chat windows. While effective for localized code generation (e.g., "write a regex for emails"), this approach breaks down when applied to enterprise software development.</p>
+
+<p>Modern agentic coding assistants (such as <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, and <strong>Windsurf</strong>) have native file system access, terminal execution capabilities, subagent spawning mechanisms, and continuous tool calling loops.</p>
+
+<p>When guiding an autonomous agent through scaffolding a microservice, configuring CQRS dispatchers, or implementing multi-theme mobile styling, relying on general model knowledge leads to:
+<ol><li class="ol-item"><strong>Architectural Drift:</strong> The model picks random popular libraries rather than your company's established standards (e.g., using MediatR instead of custom <code>IDispatcher</code>, or Tailwind instead of <code>@shopify/restyle</code>).</li>
+<li class="ol-item"><strong>Context Window Saturation:</strong> Stuffing hundreds of pages of documentation into every single turn exhausts tokens, degrades attention, and inflates API costs.</li>
+<li class="ol-item"><strong>Hallucinated Conventions:</strong> Without strict guardrails, models take shortcuts—skipping error handling, omitting boundary interfaces, or mixing UI state with server cache.</li>
+</ol>
+<strong>Skills solve this problem.</strong> An AI Skill is an on-demand, structured knowledge bundle that an agent autonomously discovers, activates, reads, and enforces only when the user's intent or task requires it.</p>
+
+<h2 class="section-title">1.2 Skills vs. Rules vs. Prompts vs. MCP Tools</h2>
+
+<p>To build effective skills, you must understand where skills fit within the modern agent customization ecosystem:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">┌─────────────────────────────────────────────────────────────────────────────┐
+│                          THE AGENT EXTENSION SPECTRUM                       │
+├───────────────────┬───────────────────┬───────────────────┬─────────────────┤
+│    SYSTEM PROMPT  │   GLOBAL RULES    │   AGENT SKILLS    │    MCP TOOLS    │
+│   (Always On)     │   (Always On)     │   (On-Demand)     │  (Executable)   │
+├───────────────────┼───────────────────┼───────────────────┼─────────────────┤
+│ Sets baseline LLM │ Ambient stylistic │ Deep, procedural, │ Exposes raw APIs│
+│ personality and   │ constraints (e.g.,│ domain-specific   │ and external    │
+│ core capabilities.│ "use TypeScript", │ workflows loaded  │ capabilities via│
+│ Static context.   │ "keep files small"│ only when needed. │ JSON-RPC.       │
+└───────────────────┴───────────────────┴───────────────────┴─────────────────┘
+</code></pre></div>
+
+<ul><li><strong>System Prompts</strong>: Ambient instructions baked into the agent runtime.</li>
+<li><strong>Rules (<code>GEMINI.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code>)</strong>: Ambient behavioral constraints loaded on every turn. They should be brief and universal (e.g., coding style, language preferences).</li>
+<li><strong>Skills (<code>SKILL.md</code> + <code>references/</code>)</strong>: Deep, procedural domain packages that are indexed by name/description and loaded <em>on-demand</em>. They tell the agent <strong>how</strong> to execute complex multi-step workflows.</li>
+<li><strong>MCP Servers (Model Context Protocol)</strong>: Executable tools (database queries, GitHub API calls, browser control) that give agents hands and eyes. Skills orchestrate how the agent uses these tools.</li>
+</ul>
+<h2 class="section-title">1.3 How Agent Runtimes Discover and Execute Skills</h2>
+
+<p>Agent runtimes follow a deterministic 4-stage lifecycle to interact with skills:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">┌───────────────────────────┐     ┌───────────────────────────┐
+│ 1. Discovery &amp; Indexing   │ ──► │ 2. Intent Matching        │
+│ Scans frontmatter &amp; tags  │     │ Matches user prompt query │
+└───────────────────────────┘     └───────────────────────────┘
+              │                                 │
+              ▼                                 ▼
+┌───────────────────────────┐     ┌───────────────────────────┐
+│ 3. On-Demand Ingestion    │ ──► │ 4. Guarded Execution      │
+│ Agent reads SKILL.md docs │     │ Enforces rules &amp; workflow │
+└───────────────────────────┘     └───────────────────────────┘
+</code></pre></div>
+
+<ol><li class="ol-item"><strong>Discovery & Indexing</strong>: At startup, the agent reads only the metadata (name, description, tags) of all installed skills from workspace roots (<code>.agents/skills/</code>) or global roots (<code>~/.gemini/config/skills/</code>). This uses minimal context tokens.</li>
+<li class="ol-item"><strong>Intent Matching</strong>: When a user enters a prompt (e.g., <em>"Scaffold a new mobile app"</em>), the agent matches the semantic intent against the indexed descriptions.</li>
+<li class="ol-item"><strong>On-Demand Ingestion</strong>: The agent invokes its file viewing tool to read <code>SKILL.md</code>. If the task involves a sub-domain, it navigates into targeted files in <code>references/</code>.</li>
+<li class="ol-item"><strong>Guarded Execution</strong>: The agent executes the user's request while strictly adhering to the skill's non-negotiable constraints and step-by-step workflow.</li>
+</ol>
+<h2 class="section-title">1.4 The Cognitive Lifecycle of a Skill</h2>
+
+<p>When an AI agent reads your skill, it treats the instructions not as advice, but as an <strong>operational protocol</strong>. A well-engineered skill shapes the agent's internal chain-of-thought:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">User Input: "Add a Checkout feature to our API"
+   │
+   ▼
+[Trigger Match] ──► Skill Activated: `add-feature`
+   │
+   ▼
+[Phase 1: Pre-Flight Check] ──► Check active DbContext, Dispatcher, and Dapper repos
+   │
+   ▼
+[Phase 2: Clarification Loop] ──► Ask targeted questions: Table name? Columns? Invariants?
+   │
+   ▼
+[Phase 3: Slice Generation] ──► Domain -&gt; Application (CQRS) -&gt; Infrastructure -&gt; Minimal API
+   │
+   ▼
+[Phase 4: Verification] ──► Compile with zero warnings; Validate problem details error contract
+</code></pre></div>
+
+<h1 class="chapter-title">Chapter 2: Anatomy of a Production-Grade Skill</h1>
+
+<h2 class="section-title">2.1 The Standardized Directory Layout</h2>
+
+<p>A production-grade skill is organized into a modular folder structure:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">skill-name/
+├── SKILL.md                  # Main entrypoint: metadata, rules, and core workflow
+├── manifest.json             # Discovery metadata for CLI package managers
+├── references/               # Deep-dive architectural references (loaded on demand)
+│   ├── domain-patterns.md
+│   ├── persistence-guide.md
+│   └── api-conventions.md
+├── scripts/                  # (Optional) Deterministic validation or automation scripts
+└── examples/                 # (Optional) Golden reference implementations
+</code></pre></div>
+
+<h2 class="section-title">2.2 YAML Frontmatter Engineering</h2>
+
+<p>The top of every <code>SKILL.md</code> must contain strict YAML frontmatter. This frontmatter is the only portion loaded into the agent's context index at startup:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">---
+name: scaffold-aspnet-microservices
+description: Scaffolds enterprise-grade ASP.NET Core Microservices architectures with Clean Architecture per service, a SharedKernel containing CQRS and IDispatcher, YARP API Gateway, and full Docker containerization. Use when creating a distributed microservices system, scaffolding multiple autonomous services, configuring YARP reverse proxy, or setting up Docker Compose.
+metadata:
+  author: Adesina Mark Omoniyi
+  version: "1.0.0"
+  stack: "ASP.NET Core 9, C#, YARP, Docker, PostgreSQL, Redis, RabbitMQ, Clean Architecture"
+  tags:
+    - dotnet
+    - microservices
+    - yarp
+    - docker
+    - sharedkernel
+    - cqrs
+---
+</code></pre></div>
+
+<h3 class="subsection-title">Frontmatter Fields:</h3>
+<ul><li><strong><code>name</code></strong>: Lowercase, kebab-cased identifier matching the folder name.</li>
+<li><strong><code>description</code></strong>: The single most critical string in the skill. It dictates when the agent decides to trigger this skill.</li>
+<li><strong><code>metadata.author</code></strong>: The creator/maintainer.</li>
+<li><strong><code>metadata.version</code></strong>: Semantic version.</li>
+<li><strong><code>metadata.stack</code></strong>: Explicit technology stack keywords.</li>
+<li><strong><code>tags</code></strong>: List of search keywords used by package managers and agent indexers.</li>
+</ul>
+<h2 class="section-title">2.3 Semantic Triggering via the Description Field</h2>
+
+<p>The agent uses semantic vector search and keyword matching on the <code>description</code> field. If your description is too narrow, the skill will never fire. If it is too broad, it will trigger erroneously on unrelated prompts.</p>
+
+<h3 class="subsection-title">❌ Bad Description (Too Vague):</h3>
+<div class="code-container"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">description: Helps you write C# backend code.
+</code></pre></div>
+<em>Why it fails:</em> Triggers on every single C# question, polluting context when only simple syntax help is needed.
+
+<h3 class="subsection-title">❌ Bad Description (Too Narrow):</h3>
+<div class="code-container"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">description: Scaffolds YarpGateway.cs in .NET 9.
+</code></pre></div>
+<em>Why it fails:</em> Fails to trigger when the user asks: <em>"Help me set up a microservices architecture with a reverse proxy."</em>
+
+<h3 class="subsection-title">✅ Golden Description (Action-Oriented & Comprehensive):</h3>
+<div class="code-container"><div class="code-header"><span class="code-lang">YAML</span></div><pre><code class="language-yaml">description: Scaffolds enterprise-grade ASP.NET Core Microservices architectures with Clean Architecture per service, a SharedKernel containing CQRS and IDispatcher, YARP API Gateway, and full Docker containerization. Use when creating a distributed microservices system, scaffolding multiple autonomous services, configuring YARP reverse proxy, or setting up Docker Compose.
+</code></pre></div>
+
+<h2 class="section-title">2.4 Defining Non-Negotiable Guardrails</h2>
+
+<p>Agents excel at following rules when they are stated as <strong>explicit negatives (NEVER)</strong> and <strong>unconditional imperatives (MUST / ALWAYS)</strong>.</p>
+
+<p>Group these at the beginning of <code>SKILL.md</code> under a prominent heading:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">## Non-Negotiable Rules
+
+1. **No External Mediator Libraries**:
+   - NEVER install or import `MediatR`.
+   - ALWAYS use the in-process `IDispatcher` provided in `SharedKernel.Application.Dispatchers`.
+2. **Persistence Separation**:
+   - EF Core `DbContext` is strictly write-only for aggregate roots and domain invariants.
+   - Dapper `ISqlConnectionFactory` is strictly read-only for fast query projections.
+3. **Safe Area Context in Mobile**:
+   - ALWAYS import `SafeAreaView`, `SafeAreaProvider`, or `useSafeAreaInsets` from `react-native-safe-area-context`.
+   - NEVER import `SafeAreaView` from `react-native` directly (legacy/iOS-only).
+4. **Zero-Warning Compilation**:
+   - Every generated C# project MUST enable `&lt;Nullable&gt;enable&lt;/Nullable&gt;` and `&lt;TreatWarningsAsErrors&gt;true&lt;/TreatWarningsAsErrors&gt;`.
+</code></pre></div>
+
+<h2 class="section-title">2.5 Scaffolding Execution Workflows</h2>
+
+<p>Always provide the agent with a numbered, sequential execution workflow. This acts as the agent's internal checklist during execution:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">## Scaffolding Execution Workflow for AI Agents
+
+When instructed to scaffold a new service, execute these steps in order:
+
+1. **Discovery &amp; Verification**: Inspect the root `.sln` and verify existing project naming conventions.
+2. **Project Generation**: Run `dotnet new classlib` for Domain, Application, and Infrastructure layers.
+3. **SharedKernel Linkage**: Add project reference to `SharedKernel.csproj`.
+4. **CQRS Slice Creation**: Create `Features/{FeatureName}/Commands` and `Features/{FeatureName}/Queries`.
+5. **Validation Registration**: Register `FluentValidation` validators automatically in DI.
+6. **API Endpoint Wiring**: Expose Minimal API endpoint routes in `Endpoints/{FeatureName}Endpoints.cs`.
+7. **Verification**: Run `dotnet build` to guarantee zero compilation errors.
+</code></pre></div>
+
+<h1 class="chapter-title">Chapter 3: Progressive Disclosure & Reference Architecture</h1>
+
+<h2 class="section-title">3.1 The Failure Mode of Monolithic Prompts</h2>
+
+<p>A common anti-pattern is creating a massive 3,000-line <code>SKILL.md</code> file containing every code template, Docker configuration, database schema, and UI component.</p>
+
+<p>This causes two severe failure modes:
+<ol><li class="ol-item"><strong>Instruction Cannibalization</strong>: The agent loses track of early rules when overwhelmed by thousands of lines of reference code in the same prompt.</li>
+<li class="ol-item"><strong>Token Waste</strong>: If a user only asks to add a single CQRS Query, reading 2,000 lines of unrelated Docker Compose templates wastes context and time.</li>
+</ol>
+<h2 class="section-title">3.2 Designing Modular Reference Documents (<code>references/*.md</code>)</h2></p>
+
+<p>The solution is <strong>Progressive Disclosure</strong>. Keep <code>SKILL.md</code> concise (100–200 lines) containing the rules, directory tree, workflow, and a list of links to targeted files inside <code>references/</code>:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">references/
+├── expo-router-and-navigation.md   # Route layout tree &amp; _layout.tsx patterns
+├── components-and-styling.md       # Restyle theme tokens &amp; Box/Text primitives
+├── state-services-and-networking.md# Zustand stores, SignalR hubs &amp; API client
+├── feature-modules.md              # Domain screens &amp; default Settings theme switcher
+└── project-scaffolding.md          # package.json, app.json &amp; tsconfig aliases
+</code></pre></div>
+
+<p>In your <code>SKILL.md</code>, link to these files using markdown links:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">## References
+
+- [Expo Router &amp; Navigation Layouts](references/expo-router-and-navigation.md)
+- [Components, Shopify Restyle &amp; Primitives](references/components-and-styling.md)
+- [State, Theme Store &amp; Networking](references/state-services-and-networking.md)
+- [Feature Modules &amp; Settings Theme Switcher](references/feature-modules.md)
+- [Project Scaffolding &amp; Dependencies](references/project-scaffolding.md)
+</code></pre></div>
+
+<p>When an agent needs to implement styling, it autonomously reads <code>components-and-styling.md</code> without loading networking or routing code.</p>
+
+<h1 class="chapter-title">Chapter 4: Core Skill Behavioral Archetypes</h1>
+
+<p>In professional software development, skills fall into <strong>5 core behavioral archetypes</strong>:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">┌─────────────────────────────────────────────────────────────────────────────┐
+│                          5 SKILL BEHAVIORAL ARCHETYPES                      │
+├───────────────────┬───────────────────┬───────────────────┬─────────────────┤
+│ 1. SCAFFOLDER     │ 2. FEATURE SLICE  │ 3. AI SUBSYSTEM   │ 4. ARCHITECT    │
+│ (Solution Root)   │ (Vertical Slices) │ (MAF / Agents)    │ (System Design) │
+├───────────────────┼───────────────────┼───────────────────┼─────────────────┤
+│ Creates projects, │ Interactively adds│ Injects AI agent  │ Clarifies terms,│
+│ configs, Docker,  │ commands, queries,│ frameworks, tools,│ surfaces trade- │
+│ and architectures.│ tables, and APIs. │ memory, and eval. │ offs, blueprints│
+└───────────────────┴───────────────────┴───────────────────┴─────────────────┘
+</code></pre></div>
+
+<h2 class="section-title">4.1 Archetype 1: Enterprise System Scaffolder</h2>
+<em>Examples: <code>aspnet-core-scaffolding</code>, <code>scaffold-aspnet-microservices</code>, <code>scaffold-react-native-expo</code></em>
+<ul><li><strong>Role:</strong> Generates complete solutions, project templates, dependency injection wiring, Docker containers, and CI configurations.</li>
+<li><strong>Key Technique:</strong> Uses ASCII directory trees and standard CLI commands (<code>dotnet new</code>, <code>npx create-expo-app</code>) with non-interactive flags.</li>
+</ul>
+<h2 class="section-title">4.2 Archetype 2: Interactive Feature Builder & Clarifier</h2>
+<em>Example: <code>add-feature</code></em>
+<ul><li><strong>Role:</strong> Adds vertical slice features to existing solutions.</li>
+<li><strong>Key Technique:</strong> Explicitly instructs the agent to <strong>pause and ask targeted clarifying questions</strong> if database schemas or business invariants are not specified, rather than guessing.</li>
+</ul>
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">### Interactive Discovery Protocol
+Before generating code, verify:
+1. What is the SQL database table name?
+2. What are the column names, datatypes, and nullability constraints?
+3. What are the domain invariants (e.g. "Price cannot be negative")?
+</code></pre></div>
+
+<h2 class="section-title">4.3 Archetype 3: Multi-Agent Subsystem Integrator</h2>
+<em>Example: <code>add-microsoft-agent-framework</code></em>
+<ul><li><strong>Role:</strong> Configures autonomous AI agent projects (MAF, Azure OpenAI, Semantic Kernel, LangChain).</li>
+<li><strong>Key Technique:</strong> Includes simulation modes for offline local testing without requiring active cloud API keys.</li>
+</ul>
+<h2 class="section-title">4.4 Archetype 4: Senior Architectural Partner</h2>
+<em>Example: <code>architect</code></em>
+<ul><li><strong>Role:</strong> Acts as a senior principal engineer thinking partner before code is written.</li>
+<li><strong>Key Technique:</strong> Aligns on ubiquitous domain vocabulary, presents architectural decisions with opinionated recommendations (pros/cons), and delivers an implementation blueprint.</li>
+</ul>
+<h2 class="section-title">4.5 Archetype 5: Multi-Layer Code Dissector & Reviewer</h2>
+<em>Example: <code>explain-this</code></em>
+<ul><li><strong>Role:</strong> Explains complex files, methods, or bugs.</li>
+<li><strong>Key Technique:</strong> Structures explanations into 7 distinct layers (Executive Summary, Intent, Step-by-Step Flow, Design Patterns, Dependencies, Error Handling, and Edge Cases).</li>
+</ul>
+<h1 class="chapter-title">Chapter 5: Step-by-Step Tutorial: Building a Skill from Scratch</h1>
+
+<p>Let's walk through creating a brand-new skill from scratch: <strong><code>scaffold-react-native-expo</code></strong>.</p>
+
+<h2 class="section-title">Step 1: Pinpointing the Domain & Cognitive Friction</h2>
+
+<p>Identify why an agent needs this skill:
+<ul><li>React Native Expo apps often suffer from messy folder structures, mixed styling libraries (Tailwind vs StyleSheet), inconsistent state management, and broken safe area insets on modern phones.</li>
+<li><strong>Goal:</strong> Enforce a clean 9-folder <code>src/</code> layout, <code>@shopify/restyle</code> design tokens, <code>System/Light/Dark</code> mode switching, and <code>react-native-safe-area-context</code>.</li>
+</ul>
+<h2 class="section-title">Step 2: Defining the Ubiquitous Mental Model</h2></p>
+
+<p>Define the mandatory 9-folder architecture in <code>SKILL.md</code>:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">src/
+├── app/                  # Expo Router navigation routes &amp; layouts
+├── features/             # Business domain modules (screens &amp; sub-components)
+├── components/           # Shared, reusable UI components &amp; modals
+├── services/             # API clients, SignalR hub &amp; endpoint services
+├── hooks/                # Zustand stores &amp; lifecycle hooks
+├── constants/            # Theme tokens, font definitions, metrics &amp; assets
+├── styles/               # Screen-level stylesheets
+├── types/                # TypeScript interfaces &amp; API DTOs
+└── utils/                # Crypto helpers, Base64 &amp; utility functions
+</code></pre></div>
+
+<h2 class="section-title">Step 3: Establishing Strict Guardrails</h2>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">## Non-Negotiable Rules
+
+1. **All UI Styling via @shopify/restyle**:
+   - Define `lightTheme` and `darkTheme` in `src/constants/theme.ts`.
+   - Export typed Restyle primitives: `Box`, `Text`, `SafeAreaBox`, `useTheme()`.
+2. **Safe Area Handling**:
+   - ALWAYS use `react-native-safe-area-context` (`SafeAreaProvider`, `SafeAreaView`, `SafeAreaBox`, `useSafeAreaInsets`).
+   - NEVER import `SafeAreaView` from `react-native` directly.
+3. **Multi-Theme Support**:
+   - Support `system`, `light`, and `dark` modes in `useThemeStore.ts`.
+   - Automatically listen for OS changes via `Appearance.addChangeListener`.
+   - Persist theme preferences in `expo-secure-store`.
+</code></pre></div>
+
+<h2 class="section-title">Step 4: Structuring the Agent Workflow</h2>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">MARKDOWN</span></div><pre><code class="language-markdown">## Scaffolding Execution Workflow for AI Agents
+
+1. **Verify Configs**: Ensure `app.json` has `plugins: ["expo-router", "expo-secure-store"]`.
+2. **Create 9 Core Directories**: Bootstrap `src/app`, `src/features`, etc.
+3. **Theme &amp; Primitives**: Implement `src/constants/theme.ts` with `createTheme` and `createBox`.
+4. **State Stores**: Create `src/hooks/useThemeStore.ts` and `src/hooks/useAuthStore.ts`.
+5. **Root Provider Stack**: Wrap `src/app/_layout.tsx` in `SafeAreaProvider`, `ThemeProvider`, `QueryClientProvider`.
+6. **Default Settings Screen**: Build `src/features/settings/screens/SettingsScreen.tsx` for live theme toggling.
+7. **Verify**: Run `npx expo start` to ensure zero compilation errors.
+</code></pre></div>
+
+<h2 class="section-title">Step 5: Authoring Modular References</h2>
+
+<p>Create deep-dive files in <code>references/</code>:
+<ul><li><code>references/components-and-styling.md</code>: Complete theme definition and typed primitives.</li>
+<li><code>references/state-services-and-networking.md</code>: Zustand stores, Axios JWT client, SignalR hubs.</li>
+<li><code>references/feature-modules.md</code>: Screen delegates and <code>SettingsScreen.tsx</code>.</li>
+<li><code>references/project-scaffolding.md</code>: <code>package.json</code>, <code>tsconfig.json</code>, and bootstrap scripts.</li>
+</ul>
+<h2 class="section-title">Step 6: Writing <code>manifest.json</code> for Discovery</h2></p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
+  "name": "scaffold-react-native-expo",
+  "version": "1.0.0",
+  "description": "Scaffolds enterprise-grade React Native Expo applications using Expo Router, Shopify Restyle styling with System/Light/Dark mode, Zustand state management, TanStack Query, SignalR services, and a dedicated settings theme switcher.",
+  "author": "Adesina Mark Omoniyi",
+  "entryPoint": "SKILL.md",
+  "tags": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "shopify-restyle",
+    "restyle",
+    "dark-mode",
+    "theme-switcher",
+    "typescript",
+    "zustand",
+    "tanstack-query"
+  ]
+}
+</code></pre></div>
+
+<h1 class="chapter-title">Chapter 6: Cross-Platform Compatibility & Distribution</h1>
+
+<h2 class="section-title">6.1 Distribution via Skills CLI (<code>npx skills add</code>)</h2>
+
+<p>The modern standard for distributing and installing agent skills is the <strong>Skills CLI</strong> (<code>skills.sh</code>). By publishing your skills repository to GitHub, developers can install individual skills or full catalogs across any agent:</p>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">BASH</span></div><pre><code class="language-bash"># Install all skills into current project
+npx skills add developerslearnit/skills
+
+# Install a specific skill
+npx skills add developerslearnit/skills --skill scaffold-react-native-expo
+
+# Install globally for all projects
+npx skills add developerslearnit/skills -g
+</code></pre></div>
+
+<h2 class="section-title">6.2 Agent-Specific Compatibility Matrix</h2>
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TEXT</span></div><pre><code class="language-text">┌─────────────────────────┬──────────────────────────────────┬─────────────────────────────────┐
+│ AI CODING ASSISTANT     │ LOCAL WORKSPACE LOCATION         │ GLOBAL CONFIG LOCATION          │
+├─────────────────────────┼──────────────────────────────────┼─────────────────────────────────┤
+│ Google Antigravity      │ .agents/skills/&lt;skill-name&gt;/     │ ~/.gemini/config/skills/        │
+│ Claude Code (CLI)       │ .agents/skills/&lt;skill-name&gt;/     │ ~/.claude/skills/               │
+│ Cursor AI               │ .cursor/rules/&lt;skill-name&gt;.mdc   │ ~/.cursor/                      │
+│ GitHub Copilot          │ .github/copilot-instructions.md  │ User Settings                   │
+│ Windsurf (Cascade)      │ .windsurfrules                   │ Global Cascade Config           │
+│ Cline / Roo Code        │ .clinerules                      │ Global Cline Config             │
+└─────────────────────────┴──────────────────────────────────┴─────────────────────────────────┘
+</code></pre></div>
+
+<h1 class="chapter-title">Chapter 7: Real-World Case Studies</h1>
+
+<h2 class="section-title">7.1 Case Study 1: Clean Architecture CQRS & Dispatcher Skill</h2>
+In <code>aspnet-core-scaffolding</code>, we eliminated third-party <code>MediatR</code> baggage by enforcing a zero-dependency <code>IDispatcher</code> interface in the Domain layer:
+
+<div class="code-container"><div class="code-header"><span class="code-lang">CSHARP</span></div><pre><code class="language-csharp">public interface IDispatcher
+{
+    Task&lt;Result&lt;TResponse&gt;&gt; SendAsync&lt;TResponse&gt;(
+        ICommand&lt;TResponse&gt; command,
+        CancellationToken cancellationToken = default);
+
+    Task&lt;Result&lt;TResponse&gt;&gt; QueryAsync&lt;TResponse&gt;(
+        IQuery&lt;TResponse&gt; query,
+        CancellationToken cancellationToken = default);
+}
+</code></pre></div>
+<em>Key Lesson:</em> A skill can enforce proprietary or high-performance architectural choices that models would never choose by default.
+
+<h2 class="section-title">7.2 Case Study 2: Microsoft Agent Framework Subsystem</h2>
+In <code>add-microsoft-agent-framework</code>, we created a self-contained AI agent project with a simulation mode:
+
+<div class="code-container"><div class="code-header"><span class="code-lang">CSHARP</span></div><pre><code class="language-csharp">if (string.IsNullOrEmpty(apiKey))
+{
+    // Simulation mode for offline local development and CI testing
+    services.AddKeyedSingleton&lt;IChatClient&gt;("simulation", (sp, key) =&gt; new SimulatedChatClient());
+}
+</code></pre></div>
+<em>Key Lesson:</em> Always provide local fallback and simulation mechanisms in skills that touch third-party cloud APIs.
+
+<h2 class="section-title">7.3 Case Study 3: React Native Expo + Shopify Restyle</h2>
+In <code>scaffold-react-native-expo</code>, we unified safe area handling and styling by wrapping Restyle's <code>createBox</code> with <code>react-native-safe-area-context</code>:
+
+<div class="code-container"><div class="code-header"><span class="code-lang">TYPESCRIPT</span></div><pre><code class="language-typescript">import { SafeAreaView } from 'react-native-safe-area-context';
+import { createBox, createText, createTheme } from '@shopify/restyle';
+
+export const Box = createBox&lt;Theme&gt;();
+export const Text = createText&lt;Theme&gt;();
+export const SafeAreaBox = createBox&lt;Theme, React.ComponentProps&lt;typeof SafeAreaView&gt;&gt;(SafeAreaView);
+</code></pre></div>
+<em>Key Lesson:</em> Typed primitives prevent downstream agents from inventing inconsistent styling props.
+
+<h1 class="chapter-title">Chapter 8: The Skill Quality Checklist & Anti-Patterns</h1>
+
+<h2 class="section-title">8.1 The 10-Point Pre-Flight Verification Checklist</h2>
+
+<p>Before publishing any AI agent skill, audit it against these 10 criteria:</p>
+
+<div class="table-container"><table><thead><tr><th>#</th><th>Check</th><th>Description</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table></div>
+ <strong>Valid YAML Frontmatter</strong> | Contains <code>name</code>, <code>description</code>, <code>metadata</code>, <code>tags</code>. |
+| 2 | <strong>Trigger Precision</strong> | Description explains both <em>what</em> the skill does and <em>when</em> to use it. |
+| 3 | <strong>Non-Negotiables Section</strong> | Clear list of <code>ALWAYS</code> and <code>NEVER</code> constraints. |
+| 4 | <strong>Clean Directory Layout</strong> | ASCII folder tree illustrating target project structure. |
+| 5 | <strong>Numbered Workflow</strong> | Step-by-step instructions for the agent to execute in sequence. |
+| 6 | <strong>Progressive Disclosure</strong> | <code>SKILL.md</code> is under 250 lines; deep references live in <code>references/</code>. |
+| 7 | <strong>Clickable File Links</strong> | Markdown links point accurately to <code>references/*.md</code>. |
+| 8 | <strong>Zero Guesswork Guidance</strong> | Clarification protocol for missing user requirements. |
+| 9 | <strong>Package Manifest</strong> | <code>manifest.json</code> present for <code>npx skills add</code> compatibility. |
+| 10 | <strong>Tested on Agent</strong> | Verified by running a sample prompt in Google Antigravity / Claude Code. |
+
+<h2 class="section-title">8.2 Fatal Skill Anti-Patterns to Avoid</h2>
+
+<ol><li class="ol-item"><strong>The Novel Prompt Trap:</strong> Writing rambling conversational paragraphs instead of bulleted operational constraints. Agents follow lists and imperative commands much better than prose.</li>
+<li class="ol-item"><strong>The Missing Invariants Trap:</strong> Telling the agent to scaffold a database table without instructing it to ask for nullability, keys, or business invariants.</li>
+<li class="ol-item"><strong>The Stale Dependency Trap:</strong> Specifying outdated package versions in <code>package.json</code> or <code>.csproj</code>. Always specify active LTS versions.</li>
+<li class="ol-item"><strong>The Monolithic Ingestion Trap:</strong> Putting 5,000 lines of code in <code>SKILL.md</code> instead of modular <code>references/</code>.</li>
+<li class="ol-item"><strong>The Unverifiable Execution Trap:</strong> Ending a workflow without a verification step (e.g. <code>dotnet build</code>, <code>npx expo start</code>, running unit tests).</li>
+</ol>
+<hr class="section-divider" />
+
+<h2 class="section-title">🎓 Conclusion & Next Steps</h2>
+
+<p>Engineering AI Agent Skills transforms AI coding assistants from unpredictable autocomplete engines into <strong>disciplined, senior software engineering partners</strong>.</p>
+
+<p>By mastering the Skill Paradigm—frontmatter triggers, non-negotiable guardrails, progressive reference architectures, and standardized workflows—you can codify your team's best architectural practices into reusable, autonomous intelligence.</p>
+
+<p><strong>Happy Skill Engineering!</strong></p>
+
+<hr class="section-divider" />
+<em>The AI Agent Skill Engineering Handbook © 2026 Adesina Mark Omoniyi. All rights reserved.</em>
+  </div>
+
+</body>
+</html>

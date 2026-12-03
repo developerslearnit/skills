@@ -4,7 +4,8 @@ A collection of production-grade skills, prompts, and architectural runbooks for
 
 Author: **Adesina Mark Omoniyi**
 
-📖 **[Read the 4-Phase Application Building Workflow Guide](./APPLICATION-WORKFLOW.md)** to see how these skills connect end-to-end.
+📖 **[Read the 4-Phase Application Building Workflow Guide](./APPLICATION-WORKFLOW.md)** to see how these skills connect end-to-end.  
+📘 **[Download The AI Agent Skill Engineering Handbook (PDF)](./The-AI-Agent-Skill-Engineering-Handbook.pdf)** or read the **[Markdown Edition](./docs/ebook-ai-agent-skill-engineering.md)** to learn how to create your own custom agent skills from scratch.
 
 ---
 
@@ -12,6 +13,8 @@ Author: **Adesina Mark Omoniyi**
 
 | Skill | Version | Description | Tags |
 | :--- | :--- | :--- | :--- |
+| [**`scaffold-next-app`**](./scaffold-next-app/) | `1.0.0` | Next.js 16 & React 19 App Router: feature-driven `src/` architecture, Server Components first, explicit `'use cache'`, `proxy.ts`, `server-only` DAL, Zod Server Actions, Tailwind CSS v4 + shadcn/ui + dark mode, Biome/ESLint, and Vitest + Playwright. | `nextjs`, `nextjs-16`, `app-router`, `react-19`, `tailwindcss-v4`, `use-cache`, `proxy-ts`, `vitest` |
+| [**`scaffold-react-native-expo`**](./scaffold-react-native-expo/) | `1.2.0` | React Native & Expo: Expo Router, multi-mode styling (Shopify Restyle, Default StyleSheet, NativeWind, Unistyles) with System/Light/Dark mode, Zustand, TanStack Query, SignalR, and Settings theme switcher. | `react-native`, `expo`, `styling-modes`, `restyle`, `stylesheet`, `nativewind`, `dark-mode` |
 | [**`aspnet-core-scaffolding`**](./aspnet-core-scaffolding/) | `1.0.0` | Enterprise ASP.NET Core standards: Clean Architecture, CQRS, Dapper, Dispatcher, FluentValidation, and Result Pattern. | `dotnet`, `aspnetcore`, `clean-architecture`, `cqrs`, `dapper` |
 | [**`scaffold-aspnet-microservices`**](./scaffold-aspnet-microservices/) | `1.0.0` | Microservices architecture: Clean Architecture per service, SharedKernel with IDispatcher & CQRS, YARP Gateway, and Docker. | `dotnet`, `microservices`, `yarp`, `docker`, `sharedkernel`, `cqrs` |
 | [**`add-microsoft-agent-framework`**](./add-microsoft-agent-framework/) | `1.0.0` | Microsoft Agent Framework (MAF) & Azure OpenAI: Simulation mode, specialized autonomous agents, tools, coordinator, and telemetry. | `dotnet`, `maf`, `azure-openai`, `chat-client`, `ai-agents`, `multi-agent` |
@@ -30,6 +33,8 @@ The fastest way to install these skills is via the official **[Skills CLI](https
 npx skills add developerslearnit/skills
 
 # 🎯 Install a specific skill
+npx skills add developerslearnit/skills --skill scaffold-next-app
+npx skills add developerslearnit/skills --skill scaffold-react-native-expo
 npx skills add developerslearnit/skills --skill add-microsoft-agent-framework
 npx skills add developerslearnit/skills --skill scaffold-aspnet-microservices
 npx skills add developerslearnit/skills --skill aspnet-core-scaffolding
@@ -211,9 +216,17 @@ Once installed, AI assistants will adhere to these skill guidelines. You can tri
 
 ### Example Prompts:
 
+- **For Next.js Web App Scaffolding**:
+  > *"Scaffold a new Next.js 16 application using scaffold-next-app with pnpm, Biome, Tailwind CSS v4, shadcn/ui, dark mode, proxy.ts, and a Data Access Layer."*
+  > *"Add a new Projects feature slice with Zod schemas, server-only DAL queries, cached reads, and a Server Action returning ActionResult following scaffold-next-app."*
+
+- **For React Native Expo Mobile App Scaffolding**:
+  > *"Scaffold a new React Native Expo application using scaffold-react-native-expo with Expo Router, feature-driven modules, Zustand auth store, and custom tab bar."*
+  > *"Add a new QR code scanner feature module in src/features/qr-code with screens and hooks following scaffold-react-native-expo."*
+
 - **For Microsoft Agent Framework (MAF) & Azure OpenAI Scaffolding**:
   > *"Add a Microsoft Agent Framework project named SupportlyAI.AI with specialized Triage, Knowledge, and Billing agents, tools, and simulation mode using add-microsoft-agent-framework."*
-  > *"Use add-microsoft-agent-framework to create the Ecommerce.AI project with 16 specialized agents, domain tools, coordinator, and evaluation service."*
+  > *"Use add-microsoft-agent-framework to create the AI agent subsystem with specialized agents, domain tools, coordinator, and evaluation service."*
 
 - **For ASP.NET Core Microservices Scaffolding**:
   > *"Scaffold a new ASP.NET Core microservices solution called SupportlyAI with Tickets, Customers, and Knowledge services, YARP API Gateway, SharedKernel, and Docker Compose."*
@@ -241,6 +254,14 @@ Once installed, AI assistants will adhere to these skill guidelines. You can tri
 
 ```text
 skills/
+├── scaffold-next-app/
+│   ├── SKILL.md                 # Next.js 16 & React 19: App Router, RSC, use cache, DAL, proxy.ts, Tailwind v4
+│   ├── manifest.json            # Skill metadata and tags
+│   └── references/              # Scaffolding, routing, caching, DAL/security, UI/theming & testing guides
+├── scaffold-react-native-expo/
+│   ├── SKILL.md                 # React Native & Expo: Expo Router, Zustand, TanStack Query, SignalR
+│   ├── manifest.json            # Skill metadata and tags
+│   └── references/              # Navigation, feature modules, services, design tokens & scaffolding
 ├── add-microsoft-agent-framework/
 │   ├── SKILL.md                 # Microsoft Agent Framework, Azure OpenAI, Simulation Mode, Agents
 │   ├── manifest.json            # Skill metadata and tags

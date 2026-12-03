@@ -1,0 +1,29 @@
+{
+    "name": "scaffold-next-app",
+    "version": "1.0.0",
+    "description": "Scaffolds enterprise-grade Next.js (App Router) applications following latest Next.js 16, React 19, TypeScript strict mode, Tailwind CSS v4, feature-driven modular architecture, explicit caching (use cache), Data Access Layer (DAL), Server Actions with Zod/Result pattern, proxy.ts network boundaries, next-themes dark mode, and Vitest/Playwright testing standards.",
+    "author": "Adesina Mark Omoniyi",
+    "entryPoint": "SKILL.md",
+    "tags": [
+        "nextjs",
+        "nextjs-16",
+        "app-router",
+        "react-19",
+        "react-compiler",
+        "typescript",
+        "tailwindcss-v4",
+        "shadcn-ui",
+        "server-components",
+        "server-actions",
+        "use-cache",
+        "proxy-ts",
+        "data-access-layer",
+        "zod",
+        "biome",
+        "vitest",
+        "playwright",
+        "dark-mode",
+        "feature-driven",
+        "web-architecture"
+    ]
+}

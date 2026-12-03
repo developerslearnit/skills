@@ -1,0 +1,28 @@
+{
+    "name": "scaffold-react-native-expo",
+    "version": "1.2.0",
+    "description": "Scaffolds enterprise-grade React Native Expo applications using Expo Router, user-selected styling mode (Shopify Restyle, React Native Default StyleSheet, NativeWind, or Unistyles) with System/Light/Dark mode, Zustand state management, TanStack Query, SignalR services, and a dedicated settings theme switcher.",
+    "author": "Adesina Mark Omoniyi",
+    "entryPoint": "SKILL.md",
+    "tags": [
+        "react-native",
+        "expo",
+        "expo-router",
+        "styling-modes",
+        "shopify-restyle",
+        "restyle",
+        "stylesheet",
+        "nativewind",
+        "unistyles",
+        "dark-mode",
+        "theme-switcher",
+        "typescript",
+        "mobile",
+        "zustand",
+        "tanstack-query",
+        "signalr",
+        "feature-driven",
+        "offline-first",
+        "secure-store"
+    ]
+}

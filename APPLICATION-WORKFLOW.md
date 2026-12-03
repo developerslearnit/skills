@@ -49,12 +49,14 @@ flowchart TD
 ## 🏗️ Phase 2 — Foundation & Solution Scaffolding
 
 ### 🎯 Skills:
-- **Modular Monolith / Single Service**: [`aspnet-core-scaffolding`](./aspnet-core-scaffolding/SKILL.md)
+- **Modular Monolith / Backend Service**: [`aspnet-core-scaffolding`](./aspnet-core-scaffolding/SKILL.md)
 - **Distributed Microservices**: [`scaffold-aspnet-microservices`](./scaffold-aspnet-microservices/SKILL.md)
+- **Next.js Web Application**: [`scaffold-next-app`](./scaffold-next-app/SKILL.md)
+- **React Native Expo Mobile Client**: [`scaffold-react-native-expo`](./scaffold-react-native-expo/SKILL.md)
 
 ### When to Use:
 - When creating a brand-new repository or establishing the foundational architectural skeleton.
-- When choosing between a modular Clean Architecture solution or a distributed Microservices system with YARP Gateway, SharedKernel, and Docker.
+- When choosing between a modular Clean Architecture backend, a distributed Microservices system with YARP Gateway & Docker, a Next.js App Router web application, or a React Native Expo mobile application.
 - When configuring solution-wide conventions, dependencies, and Central Package Management.
 
 ### What the Agent Does:
@@ -69,7 +71,17 @@ flowchart TD
      - `Gateways/ApiGateway`: YARP reverse proxy, route clustering, rate limiting, and Swagger aggregation.
      - `Services/{ServiceName}`: Autonomous Clean Architecture per bounded context (`Domain`, `Application`, `Infrastructure`, `Api`) with database-per-service isolation.
      - `docker/`: Multi-stage `Dockerfile` per service/gateway and root `docker-compose.yml` with PostgreSQL, Redis, RabbitMQ (MassTransit), and health checks.
-2. **Configures Central Package Management**: Creates `Directory.Packages.props` and `Directory.Build.props` to centralize NuGet package versions.
+   * **Next.js Web Application (`scaffold-next-app`)**:
+     - `src/app/`: Thin App Router route delegates (`(marketing)`, `(auth)`, `(dashboard)`), `loading.tsx`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, SEO metadata, `robots.ts`, `sitemap.ts`, and `/api/health`.
+     - `src/features/` & `src/server/`: Feature-driven vertical slices (Zod schemas, `'use server'` actions returning `ActionResult<T>`, UI components) backed by a `server-only` Data Access Layer (DAL) with explicit Next.js 16 caching (`'use cache'`, `cacheLife`, `cacheTag`, `updateTag`).
+     - `src/proxy.ts` & `src/env.ts`: Next.js 16 Node.js network boundary (`proxy.ts`) and fail-fast Zod environment validation (`@t3-oss/env-nextjs`).
+     - `src/components/` & `tests/`: Tailwind CSS v4 OKLCH semantic tokens, accessible UI primitives, zero-FOUC System/Light/Dark `ThemeToggle`, Biome/ESLint, Vitest, and Playwright E2E tests.
+   * **React Native Expo Mobile Client (`scaffold-react-native-expo`)**:
+     - `src/app/`: Expo Router file-based navigation (`(auth)`, `(tabs)` with custom tab bar, dynamic routes, modals) with root styling engine provider wrapping.
+     - `src/features/`: Feature-driven business domain modules with screens, components, hooks, and default `settings/screens/SettingsScreen.tsx` for System, Light, and Dark theme switching.
+     - `src/services/` & `src/hooks/`: Centralized API client with JWT interceptors, SignalR hubs, `useThemeStore` (auto-detecting OS appearance + SecureStore persistence), Zustand auth store, and TanStack Query caching.
+     - `src/constants/`, `src/styles/`, `src/types/`, `src/utils/`: Multi-mode styling configuration (Shopify Restyle, React Native Default StyleSheet, NativeWind, or Unistyles), design tokens, typography, stylesheets, interfaces, and utilities.
+2. **Configures Project Dependencies & Tooling**: Creates package configs, tsconfig path mappings, and build files.
 3. **Validates & Builds**: Ensures the solution compiles with zero warnings and passes initial architecture tests.
 
 ### Example Prompts:
@@ -78,6 +90,12 @@ flowchart TD
 ```
 ```text
 "Use scaffold-aspnet-microservices to scaffold a new microservices solution called SupportlyAI with Tickets, Customers, and Knowledge services, YARP API Gateway, SharedKernel, and Docker Compose."
+```
+```text
+"Scaffold a new Next.js 16 web application using scaffold-next-app with pnpm, Biome, Tailwind CSS v4, System/Light/Dark mode, proxy.ts, DAL, and Vitest + Playwright."
+```
+```text
+"Scaffold a new React Native Expo mobile app using scaffold-react-native-expo with Expo Router, interactive styling mode selection, System/Light/Dark mode switcher, and Zustand stores."
 ```
 
 ---
@@ -101,7 +119,7 @@ flowchart TD
 2. **AI Agent Project Delivery (`add-microsoft-agent-framework`)**:
    - **AI Project Layout**: Creates `{SolutionName}.AI` with `Agents/`, `Coordinator/`, `Evaluations/`, `Memory/`, `Telemetry/`, `Tools/`, and `Common/`.
    - **Simulation Mode**: Fallback execution path for offline unit testing without Azure OpenAI costs.
-   - **Specialized Agents**: Structured autonomous agents (`ShoppingAssistantAgent`, `PricingOptimizationAgent`, `MarketingAgent`, etc.) combining instructions, tools, and telemetry.
+   - **Specialized Agents**: Structured autonomous agents inheriting from `BaseAgent`, combining instructions, tools, and telemetry.
    - **Tools & Function Calling**: Strongly-typed C# domain functions exposed via `AIFunctionFactory`.
    - **Coordinator & Evaluator**: Supervisor routing and programmatic response evaluation.
    - **DI Registration**: Complete service collection extension wiring clients, tools, agents, and coordinators.
@@ -149,8 +167,10 @@ Delivers a structured, 7-layer deep-dive analysis:
 | Phase | Goal | Primary Skill | Core Artifacts Produced |
 | :--- | :--- | :--- | :--- |
 | **1. Design** | Align on vocabulary & resolve trade-offs | [`architect`](./architect/SKILL.md) | Architecture Blueprint & Decision Log |
-| **2. Scaffold (Single Service)** | Build Clean Architecture foundation | [`aspnet-core-scaffolding`](./aspnet-core-scaffolding/SKILL.md) | Solution, Projects, Directory.Packages.props, Dispatcher, DbContext |
+| **2. Scaffold (Backend Service)** | Build Clean Architecture foundation | [`aspnet-core-scaffolding`](./aspnet-core-scaffolding/SKILL.md) | Solution, Projects, Directory.Packages.props, Dispatcher, DbContext |
 | **2. Scaffold (Microservices)** | Build Distributed Microservices system | [`scaffold-aspnet-microservices`](./scaffold-aspnet-microservices/SKILL.md) | SharedKernel, YARP ApiGateway, Microservices, Docker Compose |
+| **2. Scaffold (Web App)** | Build Next.js 16 App Router web app | [`scaffold-next-app`](./scaffold-next-app/SKILL.md) | `src/` (app, features, server/dal, components, proxy.ts, env.ts), Tailwind v4, Vitest & Playwright |
+| **2. Scaffold (Mobile App)** | Build React Native Expo Mobile client | [`scaffold-react-native-expo`](./scaffold-react-native-expo/SKILL.md) | `src/` (app, features, components, services, hooks, constants) |
 | **3. Build (Features)** | Add vertical slice features incrementally | [`add-feature`](./add-feature/SKILL.md) | Entity, Command/Query, Validator, EF & Dapper Repos, Minimal API |
 | **3. Build (AI Subsystem)** | Add Microsoft Agent Framework (MAF) | [`add-microsoft-agent-framework`](./add-microsoft-agent-framework/SKILL.md) | `{Name}.AI`, IChatClient, Autonomous Agents, Tools, Coordinator, Simulation |
 | **4. Review** | Understand, debug, and optimize code | [`explain-this`](./explain-this/SKILL.md) | 7-Section Technical Analysis Breakdown |
